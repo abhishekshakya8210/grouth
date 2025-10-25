@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "171646134824",
+    "project_id": "grouth-a70ff",
+    "storage_bucket": "grouth-a70ff.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:171646134824:android:aeb8d73843f14fb87fe31d",
+        "android_client_info": {
+          "package_name": "com.example.grouth"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgFKrYk9XnSqFnC4W_PT1WQI5db7A5beY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
