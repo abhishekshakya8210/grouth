@@ -1,17 +1,27 @@
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:grouth/apicolling/modescreen.dart';
+import 'package:grouth/apicolling/newmodescreen.dart';
+import 'package:grouth/apihandlingprovider/modeprovider.dart';
+import 'package:grouth/apihandlingprovider/newmodeprovide.dart';
 import 'package:grouth/apihandlingprovider/simpleprovider.dart';
+import 'package:grouth/apihandlingprovider/slidprovider.dart';
 import 'package:grouth/apihandlingprovider/weatherprovider.dart';
 import 'package:grouth/apihanling.dart/simpleapi.dart';
 import 'package:grouth/apihanling.dart/weatheraip.dart';
 import 'package:grouth/atantication/signup.dart';
+import 'package:grouth/chating/chat.dart';
 import 'package:grouth/crudopration/create.dart';
+import 'package:grouth/database/data.dart';
+import 'package:grouth/database/uiscreen.dart';
 import 'package:grouth/dynamic_data/logincloudstar.dart';
+import 'package:grouth/honey/decode.dart';
+import 'package:grouth/honey/provider.dart';
+import 'package:grouth/honey/slid.dart';
+import 'package:grouth/splash/splash.dart';
 import 'package:grouth/storeimage/firebaseimage.dart';
-import 'package:grouth/uiusinglogic/dreawer.dart';
-import 'package:grouth/uiusinglogic/imagepicker.dart';
-import 'package:grouth/uiusinglogic/imageslider.dart';
-import 'package:grouth/uiusinglogic/serchbar.dart';
+
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 
@@ -20,6 +30,9 @@ WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
 );
+
+FirebaseDatabase.instance.databaseURL=
+'https://grouth-a70ff-default-rtdb.firebaseio.com/';
   runApp(const MyApp());
 }
 
@@ -32,9 +45,21 @@ class MyApp extends StatelessWidget {
     return MultiProvider(providers: [
       ChangeNotifierProvider(create: (_)=>Simpleprovider()),
        ChangeNotifierProvider(create: (_)=>Weatherprovider()),
+       ChangeNotifierProvider(create: (_)=>Provider2()),
+       ChangeNotifierProvider(create: (_)=>Slidprovider()),
+       ChangeNotifierProvider(create: (_)=>Modeprovider()),
+       ChangeNotifierProvider(create: (_)=>Newmodeprovide()),
     ],
     child:  MaterialApp(
-      home:Login_auth()
+      home:UiScreen()
+      //DataScreen()
+      //Splash()
+      //Newmodescreen()
+      //ModeScreen()
+      //Slid()
+      //Decode()
+      //Chat()
+      //Login_auth()
       //ImageWithFirebase()
       //MyImagePicker()
       //ImageSliderpage()
